@@ -20,7 +20,7 @@ function PerspectiveItem({ content }: { content: PerspectiveContent["mathematics
 
 function CircleSurface() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-[0%] -z-10 hidden rounded-full border border-black/10 bg-white bg-[linear-gradient(to_right,rgba(0,0,0,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.045)_1px,transparent_1px)] bg-[size:24px_24px] bg-center shadow-[inset_0_3px_6px_rgba(0,0,0,0.16),inset_0_12px_24px_rgba(0,0,0,0.12),inset_0_-1px_0_rgba(255,255,255,0.4)] dark:bg-[#eee8dc] dark:shadow-[inset_0_4px_8px_rgba(0,0,0,0.28),inset_0_16px_28px_rgba(0,0,0,0.18),inset_0_-1px_0_rgba(255,255,255,0.3)] md:block" />
+    <div aria-hidden="true" className="pointer-events-none absolute inset-[0%] -z-10 hidden rounded-full border border-black/10 bg-white section-grid-pattern [--grid-line:rgb(0_0_0/0.045)] shadow-[inset_0_3px_6px_rgba(0,0,0,0.16),inset_0_12px_24px_rgba(0,0,0,0.12),inset_0_-1px_0_rgba(255,255,255,0.4)] dark:bg-[#eee8dc] dark:shadow-[inset_0_4px_8px_rgba(0,0,0,0.28),inset_0_16px_28px_rgba(0,0,0,0.18),inset_0_-1px_0_rgba(255,255,255,0.3)] md:block" />
   );
 }
 
@@ -35,7 +35,7 @@ function TabletCircle({ content }: { content: PerspectiveContent["mathematics"] 
 
 export default function AcademicPerspective({ content }: { content: PerspectiveContent }) {
   return (
-    <figure aria-label={content.label} className="flex w-full items-center justify-center">
+    <figure aria-label={content.label} className="flex w-full items-center justify-center lg:max-w-screen">
       <div className="grid w-full max-w-[60rem] grid-cols-[minmax(0,1fr)_3rem_minmax(0,1fr)_3rem_minmax(0,1fr)] items-center lg:hidden">
         <TabletCircle content={content.mathematics} />
         <ArrowRight aria-hidden="true" className="h-5 w-full text-foreground/40" strokeWidth={1} />

@@ -1,13 +1,13 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import type { Skill } from "@/types/skill";
 import type { CareerMilestone } from "@/lib/career-milestones";
 import { cn } from "@/lib/utils";
 import { Typography } from "@/components/ui/typography";
 import { useDictionary } from "@/components/content/content-provider";
 import { formatTemplate } from "@/lib/format-template";
-import { Carousel, CarouselContent, CarouselItem, CarouselNavigation } from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem, CarouselNavigation, type CarouselApi } from "@/components/ui/carousel";
 import CareerMilestoneCard from "./career-milestone-card";
 import CareerSkills from "./career-skills";
 
@@ -19,14 +19,52 @@ const accents = [
 
 export default function Timeline({ milestones, skills }: { milestones: CareerMilestone[]; skills: Skill[] }) {
   const $t = useDictionary();
-  const timelineRef = useRef<HTMLDivElement>(null);
+  const [api, setApi] = useState<CarouselApi>();
+
+  useEffect(() => {
+    if (!api) return;
+
+    const viewport = api.rootNode();
+    let distance = 0;
+    let lastWheelTime = -Infinity;
+    let advanced = false;
+
+    const handleWheel = (event: WheelEvent) => {
+      const { deltaX, deltaY, deltaMode, shiftKey, ctrlKey, timeStamp } = event;
+      const horizontalDelta = shiftKey && deltaX === 0 ? deltaY : deltaX;
+      if (ctrlKey || horizontalDelta === 0 || (!shiftKey && Math.abs(deltaX) <= Math.abs(deltaY))) return;
+
+      // Momentum events belong to the same swipe until the wheel stream goes quiet.
+      if (timeStamp - lastWheelTime > 120) {
+        distance = 0;
+        advanced = false;
+      }
+      lastWheelTime = timeStamp;
+
+      const forward = horizontalDelta > 0;
+      if (!(forward ? api.canScrollNext() : api.canScrollPrev())) return;
+      event.preventDefault();
+      if (advanced) return;
+
+      const unit = deltaMode === 1 ? 16 : deltaMode === 2 ? viewport.clientWidth : 1;
+      distance += horizontalDelta * unit;
+      if (Math.abs(distance) < 32) return;
+
+      advanced = true;
+      if (distance > 0) api.scrollNext();
+      else api.scrollPrev();
+    };
+
+    viewport.addEventListener("wheel", handleWheel, { passive: false });
+    return () => viewport.removeEventListener("wheel", handleWheel);
+  }, [api]);
 
   if (!milestones.length) return null;
 
   return (
     <>
-      <Carousel opts={{ align: "start", loop: false }} aria-label={$t.career.timeline.label} className="shrink-0 text-foreground">
-        <CarouselContent ref={timelineRef} className="group/timeline -ml-2 items-stretch" viewportClassName="pb-1 pl-3 pr-1" fadeEdges={false}>
+      <Carousel opts={{ align: "start", loop: false }} setApi={setApi} aria-label={$t.career.timeline.label} className="shrink-0 text-foreground">
+        <CarouselContent className="group/timeline -ml-2 items-stretch" viewportClassName="pb-1 pl-3 pr-1" fadeEdges={false}>
           {milestones.map((milestone, index) => (
             <CarouselItem key={milestone.id} aria-label={formatTemplate($t.career.timeline.roleAria, { role: milestone.role.title, employer: milestone.role.employer })} className={cn("flex basis-[90%] flex-col pl-2 sm:basis-64 lg:basis-72 hxl:lg:basis-80 h2xl:sm:basis-80", accents[milestone.employerIndex % accents.length])}>
               <div className="relative flex h-16 shrink-0 flex-col items-center pt-2 hlg:h-20">

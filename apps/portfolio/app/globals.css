@@ -2,6 +2,37 @@
   @tailwind components;
   @tailwind utilities;
 
+@layer utilities {
+  .scrollbar-hidden {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  html:has([data-section-scroll]) {
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+  }
+
+  html:has([data-section-scroll])::-webkit-scrollbar {
+    display: none;
+  }
+
+  [data-section-scroll] > section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  [data-section-scroll] > footer {
+    scroll-snap-align: end;
+    scroll-snap-stop: always;
+  }
+}
+
   @layer base {
     :root {
       --page-section-splash-overlay: 0.20;
@@ -128,6 +159,14 @@
 
   .dark .career-accent-terracotta {
     --career-accent: 12 40% 66%;
+  }
+
+  .section-grid-pattern {
+    --grid-line: hsl(var(--foreground) / 0.045);
+    background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-position: center;
+    background-size: 24px 24px;
   }
 
   .academic-perspective-surface {

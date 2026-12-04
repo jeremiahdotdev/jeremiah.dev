@@ -29,7 +29,7 @@ export default async function Career({ dictionary }: CareerProps) {
   const milestones = getCareerMilestones(jobs, $t.timeline.endDateDefault);
 
   return (
-    <PageSection id={$t.career.id} variant={PageSectionVariant.Primary} fitViewport={false}>
+    <PageSection id={$t.career.id} variant={PageSectionVariant.Primary} background="grid" fitViewport={false}>
       <SectionContainer className="flex flex-1 flex-col justify-between gap-2 hlg:gap-3">
         <SectionCard className="shrink-0 py-3 hlg:py-5">
           <SectionHeading as="h2" label={$t.career.heading} metadata={experienceLabel} />

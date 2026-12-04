@@ -3,3 +3,5 @@ export enum PageSectionVariant {
     Secondary="secondary",
     Footer="footer"
 }
+
+export type PageSectionBackground = "splash" | "solid" | "grid";

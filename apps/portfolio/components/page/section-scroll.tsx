@@ -18,9 +18,12 @@ export default function SectionScroll(props: ComponentProps<"main">) {
     let snapping = false;
     let pointerDown = false;
     let scrollPending = false;
+    const desktop = window.matchMedia("(min-width: 1024px)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     function settleScroll() {
+      // Desktop uses native mandatory snapping, including keyboard and touch scrolls.
+      if (desktop.matches) return;
       if (snapping) {
         snapping = false;
         scrollPending = false;
@@ -57,6 +60,7 @@ export default function SectionScroll(props: ComponentProps<"main">) {
       if (nextY === previousY) return;
       direction = Math.sign(nextY - previousY);
       previousY = nextY;
+      if (desktop.matches) return;
       scrollPending = true;
       scheduleSnap();
     }
@@ -84,5 +88,5 @@ export default function SectionScroll(props: ComponentProps<"main">) {
     };
   }, []);
 
-  return <main {...props} ref={mainRef} />;
+  return <main {...props} ref={mainRef} data-section-scroll />;
 }

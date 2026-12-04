@@ -1,10 +1,11 @@
-import { PageSectionVariant } from "@/types/page";
+import { PageSectionVariant, type PageSectionBackground } from "@/types/page";
 import { cn } from "@/lib/utils";
 import type { FC, ReactNode } from "react"
 
 interface PageSectionProps {
     children?: ReactNode | ReactNode[]
     variant: PageSectionVariant
+    background?: PageSectionBackground
     id: string
     backdrop?: ReactNode
     fitViewport?: boolean
@@ -12,19 +13,15 @@ interface PageSectionProps {
     className?: string
 }
 
-const PageSection: FC<PageSectionProps> = ({children, variant, id, backdrop, fitViewport = true, compactContent = false, className}: PageSectionProps) => {
-    const hasSplashBackdrop = variant === PageSectionVariant.Primary
+const backgroundClasses: Record<PageSectionBackground, string> = {
+    splash: "bg-[hsl(var(--background)/var(--page-section-splash-overlay))]",
+    solid: "bg-background-secondary",
+    grid: "bg-background-secondary section-grid-pattern",
+};
 
-    const getCSSForVariant = (variant: PageSectionVariant) => {
-        switch(variant) {
-            case PageSectionVariant.Primary:
-                return "bg-[hsl(var(--background)/var(--page-section-splash-overlay))]"
-            case PageSectionVariant.Secondary:
-                return "bg-background-secondary"
-            case PageSectionVariant.Footer:
-                return "bg-background-secondary"
-        }
-    }
+const PageSection: FC<PageSectionProps> = ({children, variant, background, id, backdrop, fitViewport = true, compactContent = false, className}) => {
+    const isPrimary = variant === PageSectionVariant.Primary;
+    const backgroundClassName = backgroundClasses[background ?? (isPrimary ? "splash" : "solid")];
 
     const getBorderCSSForVariant = (variant: PageSectionVariant) => {
         switch(variant) {
@@ -39,7 +36,7 @@ const PageSection: FC<PageSectionProps> = ({children, variant, id, backdrop, fit
 
     if (variant === PageSectionVariant.Footer) {
         return (
-            <footer className={`border-t ${getBorderCSSForVariant(variant)} ${getCSSForVariant(variant)}`}>
+            <footer className={`border-t ${getBorderCSSForVariant(variant)} ${backgroundClassName}`}>
                 <div className="w-full">
                     {children}
                 </div>
@@ -50,8 +47,8 @@ const PageSection: FC<PageSectionProps> = ({children, variant, id, backdrop, fit
             <section id={id} className={cn(
                 "min-h-svh lg:pb-20 relative flex w-full shrink-0 flex-col overflow-x-clip",
                 fitViewport && "desktop-fit:h-svh desktop-fit:max-h-svh",
-                getCSSForVariant(variant),
-                hasSplashBackdrop ? "transition-colors duration-600 ease-out" : "border-y border-border/60 shadow-lg",
+                backgroundClassName,
+                isPrimary ? "transition-colors duration-600 ease-out" : "border-y border-border/60 shadow-lg",
                 className,
             )}>
                 {backdrop}

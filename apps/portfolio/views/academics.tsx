@@ -14,9 +14,18 @@ export default async function Academics({ dictionary: $t }: { dictionary: Dictio
   const endYear = academics.endDate.match(/\d{4}/)?.[0] ?? academics.endDate;
 
   return (
-    <PageSection id={$t.academics.id} variant={PageSectionVariant.Secondary} className="lg:pb-0">
-      <SectionContainer className="grid flex-1 grid-rows-[auto_1fr] gap-x-10 gap-y-4 md:grid-rows-[auto_auto_1fr] lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:pb-4 xl:gap-x-16 hsm:gap-y-6 hlg:gap-y-10 h2xl:gap-y-14">
-        <header className="min-w-0">
+    <PageSection
+      id={$t.academics.id}
+      variant={PageSectionVariant.Secondary}
+      className="lg:h-svh lg:max-h-svh lg:overflow-hidden lg:pb-0"
+      backdrop={
+        <div className="pointer-events-none absolute inset-y-4 right-8 hidden w-[calc(45%-2rem)] items-center justify-center lg:flex">
+          <AcademicPerspective content={$t.academics.perspective} />
+        </div>
+      }
+    >
+      <SectionContainer className="flex min-h-0 flex-1 flex-col gap-4 lg:scrollbar-hidden lg:overflow-y-auto lg:pb-4 hsm:gap-6 hlg:gap-10 h2xl:gap-14">
+        <header className="min-w-0 shrink-0 lg:w-[55%] lg:pr-12 xl:pr-16">
           <SectionHeading label={$t.academics.heading} metadata={`${startYear}–${endYear}`} />
           <div className="mt-4 hlg:mt-6">
             <Typography as="h2" variant="heading">
@@ -29,9 +38,9 @@ export default async function Academics({ dictionary: $t }: { dictionary: Dictio
             </Typography>
           </div>
         </header>
-        <div className="flex min-w-0 flex-col justify-center lg:pb-20">
+        <div className="flex min-w-0 flex-col justify-center lg:w-[55%] lg:flex-1 lg:shrink-0 lg:pb-20 lg:pr-12 xl:pr-16">
           <div className="sr-only"><Typography as="h3" variant="title">{$t.academics.focus.heading}</Typography></div>
-          <div className="flex h-full flex-col justify-between">
+          <div className="flex h-full flex-col justify-between lg:gap-6">
             {academics.focuses.map((focus) => {
               const commendations = academics.commendations.filter((commendation) => commendation.focusKey === focus.key);
               return (
@@ -57,7 +66,7 @@ export default async function Academics({ dictionary: $t }: { dictionary: Dictio
             })}
           </div>
         </div>
-        <div className="hidden min-w-0 place-items-center md:grid lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <div className="hidden min-w-0 items-center justify-center md:flex lg:hidden">
           <AcademicPerspective content={$t.academics.perspective} />
         </div>
       </SectionContainer>
