@@ -13,6 +13,8 @@ const typographyVariants = cva("not-italic", {
         "font-sans font-extrabold text-xl sm:text-2xl leading-tight tracking-tight normal-case text-foreground",
       display:
         "font-bold font-sans text-[clamp(2.5rem,5vw,4.75rem)] leading-tight tracking-tighter normal-case text-foreground [overflow-wrap:anywhere]",
+      projectTitle:
+        "font-bold font-sans text-2xl/none sm:text-3xl/none lg:text-4xl/none tracking-tighter normal-case text-foreground [overflow-wrap:anywhere]",
       heading:
         "font-bold font-sans text-[clamp(2rem,4vw,3.75rem)] leading-tight tracking-tighter normal-case text-foreground [overflow-wrap:anywhere]",
       title:
