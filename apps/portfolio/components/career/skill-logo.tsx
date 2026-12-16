@@ -83,7 +83,7 @@ export default function SkillLogo({ skill }: { skill: Skill }) {
     <span
       aria-hidden="true"
       className={cn(
-        "flex h-full w-full items-center justify-center text-foreground [&_img]:h-full [&_img]:w-full [&_img]:object-contain [&_svg]:h-full [&_svg]:w-full",
+        "flex h-full w-full items-center justify-center text-foreground [&_img]:h-full [&_img]:w-auto [&_img]:object-contain [&_svg]:h-full [&_svg]:w-auto",
         !skill.image && (name === "latex" || name === "pspp") && "dark:invert",
       )}
     >

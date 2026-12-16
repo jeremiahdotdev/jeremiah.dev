@@ -37,49 +37,45 @@ export default function ProjectCard({ project, index = 0, total = 1, moving = fa
       <div className="min-h-0 min-w-0 max-md:self-stretch lg:flex lg:self-stretch">
         <ProjectPreview project={project} moving={moving} />
       </div>
-      <div className="flex min-w-0 flex-col self-stretch lg:py-4 lg:overflow-y-auto">
+      <div className="flex min-w-0 flex-col self-stretch lg:py-2">
         {mobileNavigation && <div className="lg:hidden">{mobileNavigation}</div>}
-        <header className="flex flex-col gap-3 border-b border-foreground/40 pb-5">
+        <header className="flex flex-col gap-2 border-b border-foreground/40 pb-3">
             <div className="hidden lg:block">{heading}</div>
             <ProjectTitle name={project.name} />
             {intro && (
               <Typography variant="intro">{intro}</Typography>
             )}
         </header>
-        <div className="flex flex-col gap-4 pt-4">
+        <div className="flex flex-col gap-3 pt-3">
           {badges.map((label) => (
             <div key={`status-${label}`} className="min-w-0 max-w-full">
               <ProjectStatusBadge label={label} />
             </div>
           ))}
           {remainder && (
-            <Typography variant="body">{remainder}</Typography>
+            <Typography variant="projectBody">{remainder}</Typography>
           )} 
           {hasSummary && (
             <>
               <Typography as="h4" variant="eyebrow">{labels.product}</Typography>
-              <Typography variant="body">{productSummary}</Typography>
+              <Typography variant="projectBody">{productSummary}</Typography>
             </>
           )}
-          {(badges.length > 0 || technologies.length > 0 || languages.length > 0) && (
+          {technologies.length > 0 && (
             <>
               <Typography as="h4" variant="eyebrow">{labels.topics}</Typography>
-              {(badges.length > 0 || technologies.length > 0) && (
-                <ul className="inline-flex flex-nowrap gap-1">
-                  {technologies.map((technology) => (
-                    <li key={technology} className="flex min-w-0 max-w-full items-center rounded-full bg-foreground/10 px-3 py-2">
-                      <ProjectBadgeLabel label={technology.replace(/-/g, " ")} />
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {languages.length > 0 && (
-                <ProjectLanguageMeter languages={languages} />
-              )}
+              <ul className="inline-flex flex-wrap gap-1">
+                {technologies.map((technology) => (
+                  <li key={technology} className="flex min-w-0 max-w-full items-center rounded-full bg-foreground/10 px-3 py-2">
+                    <ProjectBadgeLabel label={technology.replace(/-/g, " ")} />
+                  </li>
+                ))}
+              </ul>
             </>
           )}
         </div>
-        <div className="mt-auto shrink-0 pt-4">
+        <div className="mt-auto flex shrink-0 flex-col gap-4 pt-4">
+          <ProjectLanguageMeter languages={languages} />
           <ProjectLinks project={project} />
         </div>
       </div>

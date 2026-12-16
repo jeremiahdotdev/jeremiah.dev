@@ -15,8 +15,8 @@ type PerspectiveContent = Dictionary["academics"]["perspective"];
 function PerspectiveItem({ content }: { content: PerspectiveContent["mathematics"] }) {
   return (
     <div className={`${academicSerif.variable} min-w-0 max-w-full`}>
-      <Typography variant="label">{content.label}</Typography>
-      <Typography as="h3" variant="academicSubtitle">{content.heading}</Typography>
+      <Typography variant="academicLabel">{content.label}</Typography>
+      <Typography as="h3" variant="subtitle">{content.heading}</Typography>
       {content.description && (
         <div className="mx-auto max-w-xs lg:hidden 2xl:inline-flex">
           <Typography variant="eyebrow">{content.description}</Typography>

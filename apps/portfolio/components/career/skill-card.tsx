@@ -18,9 +18,9 @@ export default function SkillCard({ skill }: { skill: Skill }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={formatTemplate($t.career.skills.websiteAria, { skill: skill.subtitle })}
-        className="flex flex-col gap-1 justify-center items-center sm:w-12 md:w-20"
+        className="flex w-full flex-col items-center justify-center gap-1"
       >
-        <div className="flex shrink-0 items-center justify-center w-12 md:w-20">
+        <div className="flex h-12 w-full shrink-0 items-center justify-center md:h-20">
           <SkillLogo skill={skill} />
         </div>
         <Typography as="span" variant="caption" noWrap>
