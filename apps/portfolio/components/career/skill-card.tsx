@@ -23,7 +23,7 @@ export default function SkillCard({ skill }: { skill: Skill }) {
         <div className="flex shrink-0 items-center justify-center w-12 md:w-20">
           <SkillLogo skill={skill} />
         </div>
-        <Typography as="span" variant="label">
+        <Typography as="span" variant="caption" noWrap>
           {skill.subtitle === "React Native" ? "Native" : skill.subtitle}
         </Typography>
       </a>

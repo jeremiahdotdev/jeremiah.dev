@@ -157,7 +157,7 @@ const ProjectPreview: FC<ProjectPreviewProps> = ({ project, moving = false }) =>
               />
               {canPreviewDemo && (
                 <div className="absolute inset-0 flex items-center justify-center px-4 opacity-[0.12]">
-                  <Typography as="span" variant="label" noWrap>
+                  <Typography as="span" variant="previewLoading" noWrap>
                     {Array.from(labels.preview.loading).map((character, index) => (
                       <span
                         key={index}

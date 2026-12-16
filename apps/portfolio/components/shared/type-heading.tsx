@@ -78,9 +78,10 @@ const TypeHeading: FC<TypeHeadingProps> = ({className, stack, end}: TypeHeadingP
     const typeHeading = useMemo(() => (
         <div className={`flex items-center justify-center ${className}`}>
           <div className="px-5 text-center">
-            <Typography as="h1" variant="heading">
-                {sharedText}{heading}{title}
-            </Typography>
+            <h1 className="text-foreground">
+                <Typography as="span" variant="heroLead">{sharedText}</Typography>
+                <Typography as="span" variant="heroName">{heading}{title}</Typography>
+            </h1>
           </div>
         </div>
     ), [className, sharedText, heading, title])

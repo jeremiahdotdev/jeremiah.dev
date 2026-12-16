@@ -95,7 +95,7 @@ const FormLabel = React.forwardRef<
     <Typography
       {...props}
       as="label"
-      variant={error ? "error" : "eyebrow"}
+      variant={error ? "error" : "fieldLabel"}
       ref={ref}
       htmlFor={formItemId}
     />

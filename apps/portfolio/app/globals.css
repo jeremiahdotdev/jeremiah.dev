@@ -38,24 +38,24 @@
       --page-section-splash-overlay: 0.20;
       --page-section-splash-light-opacity: 0.7;
       --page-section-splash-dark-opacity: 0;
-      --background: 210 6% 99%;
-      --background-secondary: 210 7% 96%;
+      --background: 40 50% 98%;
+      --background-secondary: 40 30% 95%;
       --foreground: 0 0% 12%;
 
-      --dashboard: 210 6% 97%;
-      --dashboard-header: 210 7% 93%;
+      --dashboard: 40 33% 96%;
+      --dashboard-header: 40 22% 92%;
       --dashboard-foreground: 0 0% 12%;
 
-      --card: 0 0% 100%;
+      --card: 40 60% 99%;
       --card-foreground: 0 0% 12%;
 
-      --popover: 0 0% 100%;
+      --popover: 40 60% 99%;
       --popover-foreground: 0 0% 12%;
 
       --primary: 0 0% 14%;
       --primary-foreground: 0 0% 98%;
 
-      --secondary: 0 0% 90%;
+      --secondary: 40 15% 90%;
       --secondary-foreground: 0 0% 14%;
 
       --inlay: 0 0% 16%;
@@ -63,17 +63,17 @@
       --circuit: 0 0% 88%;
       --circuit-secondary: 0 0% 80%;
 
-      --muted: 0 0% 95%;
+      --muted: 40 21% 95%;
       --muted-foreground: 0 0% 34%;
 
-      --accent: 0 0% 94%;
+      --accent: 40 20% 94%;
       --accent-foreground: 0 0% 14%;
 
       --destructive: 0 84.2% 60.2%;
       --destructive-foreground: 210 40% 98%;
 
-      --border: 0 0% 82%;
-      --input: 0 0% 96%;
+      --border: 40 12% 82%;
+      --input: 40 24% 96%;
       --ring: 0 0% 20%;
 
       --radius: 0.5rem;

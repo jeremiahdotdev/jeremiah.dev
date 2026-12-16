@@ -81,11 +81,11 @@ export default function Menu() {
           </SheetTrigger>
           <SheetContent side="right" className="flex w-full flex-col gap-0 overflow-y-auto bg-background-secondary px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-foreground sm:max-w-md sm:px-8">
             <div className="flex shrink-0 items-center justify-between gap-4 border-b border-foreground/20 pb-4">
-              <SheetTitle asChild><Typography as="h2" variant="title">{$t.menu.heading}</Typography></SheetTitle>
+              <SheetTitle asChild><Typography as="h2" variant="menuHeading">{$t.menu.heading}</Typography></SheetTitle>
               <SheetClose aria-label={$t.menu.close} className="flex size-11 shrink-0 items-center justify-center rounded-sm hover:bg-accent"><X className="size-5" /></SheetClose>
             </div>
             <SheetDescription className="sr-only">{$t.menu.description}</SheetDescription>
-            <div className="mt-6"><Typography as="span" variant="label">{$t.menu.navigation}</Typography></div>
+            <div className="mt-6"><Typography as="span" variant="navigation">{$t.menu.navigation}</Typography></div>
             <nav aria-label={$t.menu.description} className="mt-3 flex shrink-0 flex-col divide-y divide-foreground/15">
               {links.map(({ id, label, href }) => (
                 <SheetClose asChild key={id}>

@@ -1,14 +1,22 @@
+import { Cormorant_Garamond } from "next/font/google";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Typography } from "@/components/ui/typography";
 import type { Dictionary } from "@/types/dictionary";
+
+const academicSerif = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: "300",
+  display: "swap",
+  variable: "--font-academic-serif",
+});
 
 type PerspectiveContent = Dictionary["academics"]["perspective"];
 
 function PerspectiveItem({ content }: { content: PerspectiveContent["mathematics"] }) {
   return (
-    <div className="min-w-0 max-w-full">
+    <div className={`${academicSerif.variable} min-w-0 max-w-full`}>
       <Typography variant="label">{content.label}</Typography>
-      <Typography as="h3" variant="subtitle">{content.heading}</Typography>
+      <Typography as="h3" variant="academicSubtitle">{content.heading}</Typography>
       {content.description && (
         <div className="mx-auto max-w-xs lg:hidden 2xl:inline-flex">
           <Typography variant="eyebrow">{content.description}</Typography>
@@ -20,7 +28,7 @@ function PerspectiveItem({ content }: { content: PerspectiveContent["mathematics
 
 function CircleSurface() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-[0%] -z-10 hidden rounded-full border border-black/10 bg-white section-grid-pattern [--grid-line:rgb(0_0_0/0.045)] shadow-[inset_0_3px_6px_rgba(0,0,0,0.16),inset_0_12px_24px_rgba(0,0,0,0.12),inset_0_-1px_0_rgba(255,255,255,0.4)] dark:bg-[#eee8dc] dark:shadow-[inset_0_4px_8px_rgba(0,0,0,0.28),inset_0_16px_28px_rgba(0,0,0,0.18),inset_0_-1px_0_rgba(255,255,255,0.3)] md:block" />
+    <div aria-hidden="true" className="pointer-events-none absolute inset-[0%] -z-10 hidden rounded-full border border-black/10 bg-card section-grid-pattern [--grid-line:rgb(0_0_0/0.14)] dark:[--grid-line:rgb(0_0_0/0.045)] shadow-[inset_0_3px_6px_rgba(0,0,0,0.16),inset_0_12px_24px_rgba(0,0,0,0.12),inset_0_-1px_0_rgba(255,255,255,0.4)] dark:bg-[#eee8dc] dark:shadow-[inset_0_4px_8px_rgba(0,0,0,0.28),inset_0_16px_28px_rgba(0,0,0,0.18),inset_0_-1px_0_rgba(255,255,255,0.3)] md:block" />
   );
 }
 

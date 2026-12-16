@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Typography } from '@/components/ui/typography'
 import PageSection from '@/components/page/page-section'
 import PageSectionContent from '@/components/page/page-section-content'
 import PageSectionHeader from '@/components/page/page-section-header'
@@ -40,13 +41,15 @@ export default async function BlogPage() {
       <PageSectionContent>
         <div className="mx-auto flex w-full max-w-4xl flex-col gap-4 py-8">
           {posts.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{$t.blog.empty}</p>
+            <Typography variant="caption">{$t.blog.empty}</Typography>
           ) : posts.map((post) => (
             <article key={post._id} className="border-b border-border pb-4">
-              <Link href={`/blog/${post.slug}`} className="text-lg font-semibold hover:underline">
-                {post.title}
-              </Link>
-              {post.excerpt && <p className="mt-2 text-sm text-muted-foreground">{post.excerpt}</p>}
+              <Typography as="h2" variant="subtitle">
+                <Link href={`/blog/${post.slug}`} className="hover:underline">
+                  {post.title}
+                </Link>
+              </Typography>
+              {post.excerpt && <div className="mt-2"><Typography variant="body">{post.excerpt}</Typography></div>}
             </article>
           ))}
         </div>

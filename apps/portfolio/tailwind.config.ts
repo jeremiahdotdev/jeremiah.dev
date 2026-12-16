@@ -24,7 +24,8 @@ const config = {
         600: "600ms",
       },
       fontFamily: {
-        title: ["var(--font-title)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "Arial", "sans-serif"],
+        serif: ["Georgia", "serif"],
       },
       screens: {
         hxs: { raw: '(min-height: 568px)' },
