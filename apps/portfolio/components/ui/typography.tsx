@@ -7,6 +7,8 @@ const typographyVariants = cva("not-italic", {
     variant: {
       display:
         "font-light font-title text-5xl sm:text-6xl lg:text-8xl leading-tight tracking-tighter normal-case text-foreground [overflow-wrap:anywhere]",
+      projectTitle:
+        "font-light font-title text-2xl/none sm:text-3xl/none lg:text-4xl/none tracking-tighter normal-case text-foreground [overflow-wrap:anywhere]",
       heading:
         "font-light font-title text-4xl sm:text-5xl lg:text-6xl hlg:text-5xl lg:hlg:text-6xl h2xl:text-6xl lg:h2xl:text-7xl leading-tight tracking-tighter normal-case text-foreground [overflow-wrap:anywhere]",
       title:
