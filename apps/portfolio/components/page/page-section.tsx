@@ -1,3 +1,4 @@
+import { flatGridClassName } from "@/components/grid/flat-grid";
 import { PageSectionVariant, type PageSectionBackground } from "@/types/page";
 import { cn } from "@/lib/utils";
 import type { FC, ReactNode } from "react"
@@ -14,29 +15,18 @@ interface PageSectionProps {
 }
 
 const backgroundClasses: Record<PageSectionBackground, string> = {
-    splash: "bg-[hsl(var(--background)/var(--page-section-splash-overlay))]",
-    solid: "bg-background-secondary",
-    grid: "bg-background-secondary section-grid-pattern",
+    splash: "bg-transparent",
+    solid: "bg-card dark:bg-background-secondary",
+    grid: flatGridClassName,
 };
 
 const PageSection: FC<PageSectionProps> = ({children, variant, background, id, backdrop, fitViewport = true, compactContent = false, className}) => {
     const isPrimary = variant === PageSectionVariant.Primary;
     const backgroundClassName = backgroundClasses[background ?? (isPrimary ? "splash" : "solid")];
 
-    const getBorderCSSForVariant = (variant: PageSectionVariant) => {
-        switch(variant) {
-            case PageSectionVariant.Primary:
-                return "text-circuit"
-            case PageSectionVariant.Secondary:
-                return "text-circuit-secondary"
-            case PageSectionVariant.Footer:
-                return "border-border/60"
-        }
-    }
-
     if (variant === PageSectionVariant.Footer) {
         return (
-            <footer className={`border-t ${getBorderCSSForVariant(variant)} ${backgroundClassName}`}>
+            <footer className={`border-t border-border/60 ${backgroundClassName}`}>
                 <div className="w-full">
                     {children}
                 </div>

@@ -1,3 +1,4 @@
+import publicProjects from './public-projects.json';
 import { GetGitHubProjects } from './gateway/github';
 import { parseProjects } from './service/parseProjects';
 import { unstable_cache } from 'next/cache';
@@ -5,18 +6,18 @@ import { unstable_cache } from 'next/cache';
 const getCachedGitHubProjects = unstable_cache(
   async () => {
     const data = await GetGitHubProjects()
-    return data.value
+    if (!data.dateUpdated) throw new Error("GitHub projects are unavailable.")
+    return parseProjects(data.value)
   },
-  ['github-projects-raw'],
+  ['github-projects-parsed'],
   { revalidate: 3600 }
 )
 
 export async function getProjectsData() { 
   try {
-    const projects = await getCachedGitHubProjects()
-    return parseProjects(projects)
+    return await getCachedGitHubProjects()
   } catch (error) {
     console.error('Unable to load project data.', error)
-    return []
+    return parseProjects(publicProjects)
   }
 }

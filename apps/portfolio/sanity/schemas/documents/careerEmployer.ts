@@ -6,6 +6,7 @@ export const careerEmployer = defineType({
   type: 'document',
   fields: [
     defineField({name: 'name', title: 'Employer', type: 'string', validation: (Rule) => Rule.required()}),
+    defineField({name: 'website', title: 'Employer website', type: 'url', validation: (rule) => rule.uri({scheme: ['https', 'http']})}),
     defineField({name: 'location', title: 'Location', type: 'string'}),
     defineField({
       name: 'icon',

@@ -54,7 +54,7 @@ export default function ProjectBadgeLabel({ label }: { label: string }) {
 
   return (
     <span ref={containerRef} className="flex min-w-0 max-w-full">
-      <Typography ref={textRef} as="span" variant="caption" noWrap>{label}</Typography>
+      <Typography ref={textRef} as="span" variant="badge" noWrap>{label}</Typography>
     </span>
   );
 }

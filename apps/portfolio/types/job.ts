@@ -5,6 +5,7 @@ export type Job = {
     title: string, 
     type: string,
     employer: string,
+    employerWebsite?: string,
     duration: string, 
     startDate: string,
     endDate: string,
@@ -38,6 +39,7 @@ export type ImportedRole = {
 
 export type ImportedCareerEvent = {
     employer: string,
+    employerWebsite?: string,
     icon?: Icon,
     location: string,
     roles: ImportedRole[]

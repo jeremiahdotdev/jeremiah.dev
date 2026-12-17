@@ -1,5 +1,7 @@
 "use client";
 
+import { navIconClassName } from "@/components/controls/nav-icon";
+
 import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -27,7 +29,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
       onClick={() => setTheme(nextTheme)}
       className={cn("inline-flex items-center gap-2", className)}
     >
-      <Icon aria-hidden="true" className="size-5 shrink-0" />
+      <Icon aria-hidden="true" className={`${navIconClassName} [--icon-hue:var(--palette-slate)] size-5 shrink-0`} />
       <Typography as="span" variant="navigation">{label}</Typography>
     </button>
   );

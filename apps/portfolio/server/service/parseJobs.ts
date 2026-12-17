@@ -1,21 +1,22 @@
 import { CareerEvent, ImportedCareerEvent, ImportedRole, Job } from "@/types/job";
 import { getDurationBetweenDates } from "./getDurationBetweenDates";
 
-function parseJob(job: ImportedRole, employer: string, location: string, endDateDefault: string): Job {
-    const parseDate = (date: Date) => date.toLocaleString('default', { month: 'short', year: 'numeric' })
+function parseJob(job: ImportedRole, { employer, employerWebsite, location }: ImportedCareerEvent, endDateDefault: string): Job {
+    const parseDate = (date: Date) => date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
     const parsedJob: Job = {
         ...job,
         employer,
+        employerWebsite,
         location,
         startDate: parseDate(job.startDate),
-        endDate: job.endDate ? parseDate(job.endDate) : endDateDefault,
+        endDate: job.endDate ? parseDate(job.endDate) : job.startDate > new Date() ? "" : endDateDefault,
         duration: getDurationBetweenDates(job.startDate, job.endDate ?? new Date())
     }
     return parsedJob
 }
 
 function parseCareerEvent(event: ImportedCareerEvent, endDateDefault: string): CareerEvent {
-    const roles = event.roles.map((role) => parseJob(role, event.employer, event.location, endDateDefault))
+    const roles = event.roles.map((role) => parseJob(role, event, endDateDefault))
     const sortedRoles = [...event.roles].sort((a, b) => a.startDate.getTime() - b.startDate.getTime())
     const startDate = sortedRoles[0]?.startDate ?? new Date()
     const hasCurrentRole = event.roles.some((role) => !role.endDate)

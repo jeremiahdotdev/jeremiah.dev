@@ -9,12 +9,14 @@ import { useDictionary } from "@/components/content/content-provider";
 import { formatTemplate } from "@/lib/format-template";
 import { Carousel, CarouselContent, CarouselItem, CarouselNavigation, type CarouselApi } from "@/components/ui/carousel";
 import CareerMilestoneCard from "./career-milestone-card";
+import CylindricalGrid, { gridBandClassName } from "@/components/grid/cylindrical-grid";
 import CareerSkills from "./career-skills";
 
 const accents = [
-  "career-accent-green",
-  "career-accent-blue",
-  "career-accent-terracotta",
+  "[--career-accent:153_30%_35%] dark:[--career-accent:151_30%_62%]",
+  "[--career-accent:208_38%_42%] dark:[--career-accent:208_42%_66%]",
+  "[--career-accent:12_35%_45%] dark:[--career-accent:12_40%_66%]",
+  "[--career-accent:221_72%_35%] dark:[--career-accent:221_66%_57%]",
 ];
 
 export default function Timeline({ milestones, skills }: { milestones: CareerMilestone[]; skills: Skill[] }) {
@@ -63,12 +65,13 @@ export default function Timeline({ milestones, skills }: { milestones: CareerMil
 
   return (
     <>
-      <Carousel opts={{ align: "start", loop: false }} setApi={setApi} aria-label={$t.career.timeline.label} className="shrink-0 text-foreground">
+      <Carousel opts={{ align: "start", loop: false }} setApi={setApi} aria-label={$t.career.timeline.label} className={cn(gridBandClassName, "flex flex-auto flex-col justify-center py-4 text-foreground")}>
+        <CylindricalGrid />
         <CarouselContent className="group/timeline -ml-2 items-stretch" viewportClassName="pb-1 pl-3 pr-1" fadeEdges={false}>
           {milestones.map((milestone, index) => (
             <CarouselItem key={milestone.id} aria-label={formatTemplate($t.career.timeline.roleAria, { role: milestone.role.title, employer: milestone.role.employer })} className={cn("flex basis-[90%] flex-col pl-2 sm:basis-64 lg:basis-72 hxl:lg:basis-80 h2xl:sm:basis-80", accents[milestone.employerIndex % accents.length])}>
               <div className="relative flex h-16 shrink-0 flex-col items-center pt-2 hlg:h-20">
-                <Typography as="span" variant="eyebrow">{milestone.year}</Typography>
+                <Typography as="span" variant="timelineYear">{milestone.year}</Typography>
                 <span aria-hidden="true" className={cn("absolute -left-2 right-0 top-12 h-px bg-career-accent/65", index === 0 && "left-1/2", index === milestones.length - 1 && "right-1/2")} />
                 <span aria-hidden="true" className="absolute top-9 flex size-6 items-center justify-center rounded-full border border-career-accent bg-background">
                   <span className="size-3 rounded-full bg-career-accent" />
@@ -81,7 +84,7 @@ export default function Timeline({ milestones, skills }: { milestones: CareerMil
         </CarouselContent>
         <CarouselNavigation itemLabel={$t.career.timeline.item} className="mt-2 shrink-0 px-1" />
       </Carousel>
-      <CareerSkills skills={skills} />
+      <CareerSkills skills={skills} tileBand />
     </>
   );
 }

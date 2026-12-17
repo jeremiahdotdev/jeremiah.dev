@@ -78,16 +78,17 @@ export default function SkillLogo({ skill }: { skill: Skill }) {
   const name = skill.subtitle.toLowerCase().replace(/[^a-z0-9]/g, "");
   const Logo = logos[name] ?? Code2;
   const svgLogo = svgLogos[name];
+  const image = name === "matlab" ? <MatLab /> : skill.image;
 
   return (
     <span
       aria-hidden="true"
       className={cn(
-        "flex h-full w-full items-center justify-center text-foreground [&_img]:h-full [&_img]:w-full [&_img]:object-contain [&_svg]:h-full [&_svg]:w-full",
+        "flex h-full w-full items-center justify-center text-foreground [&_img]:h-full [&_img]:w-auto [&_img]:object-contain [&_svg]:h-full [&_svg]:w-auto",
         !skill.image && (name === "latex" || name === "pspp") && "dark:invert",
       )}
     >
-      {skill.image ?? (svgLogo ? (
+      {image ?? (svgLogo ? (
         <Image src={svgLogo} alt="" width={48} height={48} unoptimized className={cn((name === "expo" || name === "nextjs") && "dark:invert")} />
       ) : <Logo />)}
     </span>

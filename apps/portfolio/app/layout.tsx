@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import Menu from "@/components/controls/menu";
 import SplashBackdrop from "@/components/theme/splash-backdrop";
@@ -10,13 +10,7 @@ import { getCachedSiteSettings } from "@/sanity/lib/getCachedSiteSettings";
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",
-});
-
-const titleFont = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "500"],
-  display: "swap",
-  variable: "--font-title",
+  variable: "--font-sans",
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -35,9 +29,9 @@ export default async function RootLayout({ children }:  Readonly<{
   const settings = await getCachedSiteSettings();
 
   return (
-      <html lang="en" suppressHydrationWarning>
+      <html lang="en" className="lg:has-[[data-section-scroll]]:snap-y lg:has-[[data-section-scroll]]:snap-mandatory lg:has-[[data-section-scroll]]:scrollbar-hidden" suppressHydrationWarning>
         <head />
-        <body className={`${inter.className} ${titleFont.variable}`}>
+        <body className={`${inter.className} ${inter.variable}`}>
           <ThemeProvider
             attribute="class"
             defaultTheme="system"

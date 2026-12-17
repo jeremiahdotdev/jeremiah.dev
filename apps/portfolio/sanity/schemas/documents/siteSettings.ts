@@ -55,8 +55,7 @@ export const siteSettings = defineType({
         defineField({name: 'home', title: 'Home', type: 'object', fields: [
           {name: 'id', title: 'Section ID', type: 'string'},
           {name: 'heading', title: 'Heading', type: 'string'},
-          {name: 'typeHeading', title: 'Type headings', type: 'array', of: [{type: 'string'}]},
-          {name: 'typeHeadingEnd', title: 'Type heading end', type: 'string'},
+          {name: 'typeHeadingEnd', title: 'Wordmark', type: 'string'},
         ]}),
         defineField({name: 'timeline', title: 'Timeline', type: 'object', fields: [
           {name: 'endDateDefault', title: 'Default end date', type: 'string'},
@@ -160,11 +159,6 @@ export const siteSettings = defineType({
             {name: 'link', title: 'Link label', type: 'string'},
             {name: 'aria', title: 'Demo aria label', type: 'string'},
           ]},
-        ]}),
-        defineField({name: 'blog', title: 'Blog', type: 'object', fields: [
-          {name: 'id', title: 'Section ID', type: 'string'},
-          {name: 'heading', title: 'Heading', type: 'string'},
-          {name: 'empty', title: 'Empty state', type: 'string'},
         ]}),
         defineField({name: 'contact', title: 'Contact', type: 'object', fields: [
           {name: 'id', title: 'Section ID', type: 'string'},

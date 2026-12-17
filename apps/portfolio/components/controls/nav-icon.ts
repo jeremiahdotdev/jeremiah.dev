@@ -1,0 +1,1 @@
+export const navIconClassName = "fill-current [fill-opacity:.28] [stroke-width:1.7] text-[color:color-mix(in_srgb,var(--icon-hue)_85%,black)] dark:text-[color:color-mix(in_srgb,var(--icon-hue)_60%,white)]";

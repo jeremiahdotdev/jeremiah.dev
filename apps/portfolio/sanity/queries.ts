@@ -13,25 +13,9 @@ export const siteSettingsQuery = groq`*[_type == "siteSettings"][0]{
   }
 }`
 
-export const blogPostsQuery = groq`*[_type == "blogPost" && defined(slug.current)] | order(publishedAt desc) {
-  _id,
-  title,
-  "slug": slug.current,
-  excerpt,
-  publishedAt
-}`
-
-export const blogPostBySlugQuery = groq`*[_type == "blogPost" && slug.current == $slug][0]{
-  _id,
-  title,
-  "slug": slug.current,
-  excerpt,
-  publishedAt,
-  body
-}`
-
 export const careerEmployersQuery = groq`*[_type == "careerEmployer"] | order(orderRank asc, name asc) {
   name,
+  website,
   location,
   icon{asset->{url}},
   roles[] {

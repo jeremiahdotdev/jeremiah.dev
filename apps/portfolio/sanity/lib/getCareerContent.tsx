@@ -7,6 +7,7 @@ import { type SanitySkill, toSkill } from './skill'
 
 type SanityCareerEmployer = {
   name?: string
+  website?: string
   location?: string
   icon?: {
     asset?: {
@@ -41,6 +42,7 @@ export async function getCareerContent(): Promise<ImportedCareerEvent[]> {
 
   return employers.map((employer) => ({
     employer: employer.name || '',
+    employerWebsite: employer.website,
     icon: employer.icon?.asset?.url ? {
       src: employer.icon.asset.url,
       alt: employer.name || '',

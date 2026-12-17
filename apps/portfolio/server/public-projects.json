@@ -1,0 +1,88 @@
+[
+  {
+    "name": "eggeo",
+    "description": "Eggeo: Easter egg geolocation site. Eggeo turns Easter into a real-world game: organizers create unique Egg IDs, print QR codes, and hide eggs tied to their locations. Players scan each find, record discoveries, and earn points on a shared event leaderboard.",
+    "html_url": "https://github.com/jeremiahdotdev/eggeo",
+    "homepage": "https://eggs.jeremiah.dev",
+    "topics": [
+      "geolocation",
+      "maps",
+      "oauth2"
+    ],
+    "private": false
+  },
+  {
+    "name": "jeremiah.dev",
+    "description": "jeremiah.dev: A developer portfolio. This Next.js site brings my career, education, projects, and technical perspective into one responsive experience, using server rendering, Sanity-managed content, strong SEO, and an integrated WebGL AI guide synthesized with my own voice.",
+    "html_url": "https://github.com/jeremiahdotdev/jeremiah.dev",
+    "homepage": "https://jeremiah.dev",
+    "topics": [
+      "aws-ses",
+      "github-api",
+      "nextjs",
+      "tailwind"
+    ],
+    "private": false
+  },
+  {
+    "name": "ambry",
+    "description": "Ambry: Find a Saint. Ambry transforms public-domain Catholic sources into a searchable knowledge base of saints, blesseds, venerables, popes, and other Church figures, connecting biographies with patronages, religious orders, feast days, and a developer-ready API.",
+    "html_url": "https://github.com/jeremiahdotdev/ambry",
+    "homepage": "https://ambry.church",
+    "topics": [
+      "christianity",
+      "laravel",
+      "php",
+      "saints"
+    ],
+    "private": false
+  },
+  {
+    "name": "ozarkhighlandshepherds",
+    "description": "Ozark Highland Shepherds: An independent breeder in Southern Missouri. This Nuxt 3 project presents a small, family-run Missouri kennel focused on working-type German Shepherds, with dog profiles, puppy and litter listings, care information, answers to common questions, and clear contact options.",
+    "html_url": "https://github.com/jeremiahdotdev/ozarkhighlandshepherds",
+    "homepage": "https://ozarkhighlandshepherds.com",
+    "topics": [
+      "nuxt",
+      "tailwind",
+      "themes"
+    ],
+    "private": false
+  },
+  {
+    "name": "circledating",
+    "description": "[In progress] Circle Dating: A marriage minded dating site. Circle Dating connects singles through shared beliefs, values, hobbies, and communities. Members can search, join, or create Circles—from churches and denominations to locations and interests—to meet people with a future in mind.",
+    "html_url": "https://github.com/jeremiahdotdev/circledating",
+    "homepage": "https://dateinyourcircle.com",
+    "topics": [
+      "nextauth",
+      "nextjs",
+      "prisma",
+      "vercel"
+    ],
+    "private": false
+  },
+  {
+    "name": "moss",
+    "description": "MOSS: Multiple Operating System Superintendent. MOSS—the Multiple Operating System Superintendent—is an open-source Java app for choosing an OS, changing boot order, and managing primary or secondary boot entries without navigating UEFI or terminal commands.",
+    "html_url": "https://github.com/jeremiahdotdev/moss",
+    "homepage": "https://jeremiahdotdev.github.io/moss/",
+    "topics": [
+      "efibootmgr",
+      "mvc"
+    ],
+    "private": false
+  },
+  {
+    "name": "jeremiahgage",
+    "description": "[Deprecated] My first website. This portfolio was originally built with React and hosted with AWS Firebase, but was later ported to Next.js / Vercel. Before, the React site served as a foundational showcase of my work. Now, it stands as a testament to my growth.",
+    "html_url": "https://github.com/jeremiahdotdev/jeremiahgage",
+    "homepage": "https://jeremiahgage.vercel.app",
+    "topics": [
+      "deprecated",
+      "firebase",
+      "react"
+    ],
+    "private": false
+  }
+]
