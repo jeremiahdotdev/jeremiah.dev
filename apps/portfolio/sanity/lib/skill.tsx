@@ -26,7 +26,6 @@ export function toSkill(skill: SanitySkill): Skill {
         className="h-4 w-4"
         width={16}
         height={16}
-        unoptimized
         loading="lazy"
       />
     ) : undefined,

@@ -12,7 +12,7 @@ export default async function Page() {
   const { dictionary } = settings;
 
   return (
-    <SectionScroll className="home-transition-scope lg:[&>section]:snap-start lg:[&>footer]:snap-end lg:[&>section]:snap-always lg:[&>footer]:snap-always w-full flex min-h-screen flex-col">
+    <SectionScroll className="lg:[&>section]:snap-start lg:[&>footer]:snap-end lg:[&>section]:snap-always lg:[&>footer]:snap-always w-full flex min-h-screen flex-col">
       {/* Sections */}
       <Home dictionary={dictionary} />
       <Academics dictionary={dictionary} />
