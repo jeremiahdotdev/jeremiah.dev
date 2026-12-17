@@ -34,12 +34,11 @@ const config = {
         hlg: { raw: '(min-height: 812px)' },
         hxl: { raw: '(min-height: 896px)' },
         'h2xl': { raw: '(min-height: 1024px)' },
+        expansive: { raw: '(min-height: 1200px), (min-width: 1920px)' },
       },
       animation: {
         "preview-waves": "preview-waves 5s linear infinite",
         "preview-ripple": "preview-ripple 5s ease-in-out infinite",
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
       },
       keyframes: {
         "preview-waves": {
@@ -49,14 +48,6 @@ const config = {
         "preview-ripple": {
           "0%, 60%, 100%": { transform: "translateY(0)", opacity: "0.85" },
           "30%": { transform: "translateY(-1px)", opacity: "1" },
-        },
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
         },
       },
       spacing: {
@@ -72,8 +63,6 @@ const config = {
       },
       colors: {
         'career-accent': 'hsl(var(--career-accent) / <alpha-value>)',
-        'shimmer-light': '#f0f0f0',
-        'shimmer-dark': '#e0e0e0',
         border: "hsl(var(--border) / <alpha-value>)",
         input: "hsl(var(--input) / <alpha-value>)",
         ring: "hsl(var(--ring) / <alpha-value>)",

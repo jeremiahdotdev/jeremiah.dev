@@ -1,4 +1,5 @@
 export function getDurationBetweenDates(startDate: Date, endDate: Date) {
+    if (endDate < startDate) return "Less than 1 mo";
     let years = endDate.getFullYear() - startDate.getFullYear();
     let months = endDate.getMonth() - startDate.getMonth();
     const startDay = startDate.getDate();

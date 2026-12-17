@@ -9,11 +9,13 @@ import {
   CarouselNavigation,
   type CarouselApi,
 } from "@/components/ui/carousel";
+import { cn } from "@/lib/utils";
 import { Typography } from "@/components/ui/typography";
 import { useDictionary } from "@/components/content/content-provider";
 import { formatTemplate } from "@/lib/format-template";
 import type { Skill } from "@/types/skill";
 import SkillCard from "./skill-card";
+import CylindricalGrid, { gridBandClassName } from "@/components/grid/cylindrical-grid";
 
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 const carouselOptions = { align: "start" as const, loop: true, slidesToScroll: 3 };
@@ -37,7 +39,7 @@ function getDocumentVisibility() {
   return document.visibilityState === "visible";
 }
 
-export default function CareerSkills({ skills, autoPlay = true }: { skills: Skill[]; autoPlay?: boolean }) {
+export default function CareerSkills({ skills, autoPlay = true, tileBand = false }: { skills: Skill[]; autoPlay?: boolean; tileBand?: boolean }) {
   const $t = useDictionary();
   const rootRef = useRef<HTMLDivElement>(null);
   const [api, setApi] = useState<CarouselApi>();
@@ -107,17 +109,20 @@ export default function CareerSkills({ skills, autoPlay = true }: { skills: Skil
           </button>
         )}
       </div>
-      <CarouselContent
-        fadeEdges={false}
-        viewportClassName="pl-5 pr-0 py-0 hlg:py-6 h2xl:py-8"
-        aria-live={automaticallyAdvancing ? "off" : "polite"}
-      >
-        {skills.map((skill, index) => (
-          <CarouselItem key={`${index}-${skill.subtitle}`} className="mr-5 flex min-w-20 basis-24 pl-0 sm:basis-32" aria-label={formatTemplate($t.carousel.position, { index: index + 1, total: skills.length })}>
-            <SkillCard skill={skill} />
-          </CarouselItem>
-        ))}
-      </CarouselContent>
+      <div className={cn(tileBand && gridBandClassName)}>
+        {tileBand && <CylindricalGrid />}
+        <CarouselContent
+          fadeEdges={false}
+          viewportClassName={cn("pl-5 pr-0 hlg:py-6 h2xl:py-8", tileBand && "py-4")}
+          aria-live={automaticallyAdvancing ? "off" : "polite"}
+        >
+          {skills.map((skill, index) => (
+            <CarouselItem key={`${index}-${skill.subtitle}`} className="mr-5 flex min-w-20 basis-24 pl-0 sm:basis-32" aria-label={formatTemplate($t.carousel.position, { index: index + 1, total: skills.length })}>
+              <SkillCard skill={skill} />
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+      </div>
       <CarouselNavigation
         itemLabel={$t.career.skills.item}
         itemNames={skills

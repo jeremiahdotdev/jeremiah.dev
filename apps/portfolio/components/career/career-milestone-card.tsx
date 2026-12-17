@@ -12,21 +12,22 @@ export default function CareerMilestoneCard({ milestone }: { milestone: CareerMi
   const $t = useDictionary();
   const { role, summary } = milestone;
   const title = role.title.trim();
+  const cardTitle = title.replace(/^Senior /, "Sr. ");
 
   return (
     <Dialog.Root>
-      <article className="relative flex min-h-40 flex-1 flex-col rounded-xl border border-career-accent/40 bg-card px-3 pb-3 transition-colors hover:border-career-accent/75 motion-reduce:transition-none sm:px-4 hlg:min-h-64 hlg:pb-4">
+      <article className="relative flex min-h-40 flex-1 flex-col rounded-xl border-2 border-career-accent/60 dark:border dark:border-career-accent/40 bg-card px-3 pb-3 transition-colors hover:border-career-accent/90 dark:hover:border-career-accent/75 motion-reduce:transition-none sm:px-4 hlg:min-h-64 hlg:pb-4">
         <div className="flex min-h-8 items-center justify-center border-b border-muted-foreground/50 py-1 text-center hlg:min-h-10 hlg:py-2">
           <Typography variant="caption">{role.employer}</Typography>
         </div>
         <div className="flex w-full items-center border-b border-foreground/40 py-2 hlg:py-3">
           <div data-role-title className="relative w-full">
-            <Typography as="h3" variant="title" forceWrap>
-              {title}
+            <Typography as="h3" variant="title" forceWrap={cardTitle === title}>
+              {cardTitle}
             </Typography>
           </div>
         </div>
-        {summary && <div className="mt-2 hlg:mt-3"><Typography variant="body">{summary}</Typography></div>}
+        <div className="mt-2 hlg:mt-3"><Typography variant="body">{summary || role.startDate}</Typography></div>
         <div className="mt-auto flex justify-end pt-2 text-career-accent hlg:pt-3">
           <ArrowUpRight aria-hidden="true" className="size-4" />
         </div>
@@ -43,7 +44,16 @@ export default function CareerMilestoneCard({ milestone }: { milestone: CareerMi
               <Dialog.Title asChild><Typography as="h3" variant="title">{role.title}</Typography></Dialog.Title>
             </div>
             <div className="mt-3">
-              <Dialog.Description asChild><Typography variant="caption">{role.employer} · {role.startDate} – {role.endDate}</Typography></Dialog.Description>
+              <Dialog.Description asChild>
+                <Typography variant="caption">
+                  {role.employerWebsite ? (
+                    <a href={role.employerWebsite} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+                      {role.employer}
+                    </a>
+                  ) : role.employer}
+                  {" · "}{role.startDate}{role.endDate && ` – ${role.endDate}`}
+                </Typography>
+              </Dialog.Description>
               <Typography variant="caption">{role.location}</Typography>
             </div>
           </div>

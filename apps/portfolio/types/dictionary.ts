@@ -36,7 +36,6 @@ export type Dictionary = {
   home: {
     id: string
     heading: string
-    typeHeading: string[]
     typeHeadingEnd: string
   }
   timeline: {
@@ -146,11 +145,6 @@ export type Dictionary = {
       link: string
       aria: string
     }
-  }
-  blog: {
-    id: string
-    heading: string
-    empty: string
   }
   contact: {
     id: string

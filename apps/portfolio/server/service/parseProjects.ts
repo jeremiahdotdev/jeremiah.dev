@@ -39,7 +39,11 @@ function parseLanguages(languages?: RawGithubLanguages): Languages {
         .sort((a, b) => b.value - a.value)
 }
 
-function parseProject(project: InternalGithubProject): Project {
+type ProjectSource = Pick<InternalGithubProject, "name" | "description" | "html_url" | "homepage" | "topics" | "private" | "image" | "languages"> & {
+    owner?: { avatar_url: string }
+}
+
+function parseProject(project: ProjectSource): Project {
     const languages = parseLanguages(project.languages);
     const { description: rawDescription, badges } = parseProjectDescription(project.description ?? "");
     const separatorIndex = rawDescription.indexOf(":");
@@ -62,6 +66,6 @@ function parseProject(project: InternalGithubProject): Project {
     return parsedProject
 }
 
-export function parseProjects(projects: InternalGithubProject[]): Project[] {
+export function parseProjects(projects: ProjectSource[]): Project[] {
     return projects.map(parseProject)
 }

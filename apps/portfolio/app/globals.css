@@ -12,50 +12,40 @@
   }
 }
 
-@media (min-width: 1024px) {
-  html:has([data-section-scroll]) {
-    scroll-snap-type: y mandatory;
-    scrollbar-width: none;
-  }
-
-  html:has([data-section-scroll])::-webkit-scrollbar {
-    display: none;
-  }
-
-  [data-section-scroll] > section {
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-  }
-
-  [data-section-scroll] > footer {
-    scroll-snap-align: end;
-    scroll-snap-stop: always;
-  }
-}
-
   @layer base {
     :root {
-      --page-section-splash-overlay: 0.20;
-      --page-section-splash-light-opacity: 0.7;
-      --page-section-splash-dark-opacity: 0;
-      --background: 40 50% 98%;
-      --background-secondary: 40 30% 95%;
+      --cursor-orange: #f76813;
+      --palette-orange: #bf581b;
+      --palette-blue: #587e94;
+      --palette-purple: #806494;
+      --palette-forest: #345834;
+      --palette-gold: #e6a134;
+      --palette-clay: #c47755;
+      --palette-olive: #52683c;
+      --palette-sand: #ba8760;
+      --palette-umber: #865448;
+      --palette-slate: #768f94;
+      --palette-ochre: #b69246;
+
+      --paper-base: #f6e7d7;
+      --background: 27 56% 94%;
+      --background-secondary: 27 44% 90%;
       --foreground: 0 0% 12%;
 
-      --dashboard: 40 33% 96%;
-      --dashboard-header: 40 22% 92%;
+      --dashboard: 30 60% 92%;
+      --dashboard-header: 29 49% 87%;
       --dashboard-foreground: 0 0% 12%;
 
-      --card: 40 60% 99%;
+      --card: 28 57% 95%;
       --card-foreground: 0 0% 12%;
 
-      --popover: 40 60% 99%;
+      --popover: 28 58% 97%;
       --popover-foreground: 0 0% 12%;
 
-      --primary: 0 0% 14%;
+      --primary: 22 72% 37%;
       --primary-foreground: 0 0% 98%;
 
-      --secondary: 40 15% 90%;
+      --secondary: 28 45% 87%;
       --secondary-foreground: 0 0% 14%;
 
       --inlay: 0 0% 16%;
@@ -63,26 +53,26 @@
       --circuit: 0 0% 88%;
       --circuit-secondary: 0 0% 80%;
 
-      --muted: 40 21% 95%;
+      --muted: 30 48% 91%;
       --muted-foreground: 0 0% 34%;
 
-      --accent: 40 20% 94%;
+      --accent: 29 58% 88%;
       --accent-foreground: 0 0% 14%;
 
       --destructive: 0 84.2% 60.2%;
       --destructive-foreground: 210 40% 98%;
 
-      --border: 40 12% 82%;
-      --input: 40 24% 96%;
-      --ring: 0 0% 20%;
+      --border: 29 30% 78%;
+      --input: 30 52% 92%;
+      --ring: var(--primary);
 
       --radius: 0.5rem;
     }
 
     .dark {
-      --page-section-splash-overlay: 0.6;
-      --page-section-splash-light-opacity: 0;
-      --page-section-splash-dark-opacity: 0.7;
+      --grid-surface: #17191b;
+      --grid-line-opacity: 0.11;
+      --paper-base: hsl(var(--background));
       --background: 210 5% 4%;
       --background-secondary: 210 6% 7%;
       --foreground: 0 0% 94%;
@@ -97,7 +87,7 @@
       --popover: 0 0% 8%;
       --popover-foreground: 0 0% 94%;
 
-      --primary: 0 0% 96%;
+      --primary: 26 76% 68%;
       --primary-foreground: 0 0% 8%;
 
       --secondary: 0 0% 14%;
@@ -119,61 +109,15 @@
 
       --border: 0 0% 20%;
       --input: 0 0% 10%;
-      --ring: 0 0% 30%;
+      --ring: var(--primary);
     }
   }
-
-@keyframes shimmer {
-  0% {
-      background-position: -100px 0;
-  }
-  100% {
-      background-position: 100px 0;
-  }
-}
 
 .grecaptcha-badge {
   visibility: hidden;
 }
 
 @layer components {
-  .career-accent-green {
-    --career-accent: 153 30% 35%;
-  }
-
-  .career-accent-blue {
-    --career-accent: 208 38% 42%;
-  }
-
-  .career-accent-terracotta {
-    --career-accent: 12 35% 45%;
-  }
-
-  .dark .career-accent-green {
-    --career-accent: 151 30% 62%;
-  }
-
-  .dark .career-accent-blue {
-    --career-accent: 208 42% 66%;
-  }
-
-  .dark .career-accent-terracotta {
-    --career-accent: 12 40% 66%;
-  }
-
-  .section-grid-pattern {
-    --grid-line: hsl(var(--foreground) / 0.045);
-    background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-position: center;
-    background-size: 24px 24px;
-  }
-
-  .academic-perspective-surface {
-    --foreground: 210 12% 13%;
-    --muted-foreground: 210 10% 26%;
-  }
-
 .home-transition-scope,
 .home-transition-scope *,
 .home-transition-scope *::before,

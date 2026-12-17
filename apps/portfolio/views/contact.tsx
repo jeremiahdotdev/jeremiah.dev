@@ -1,3 +1,4 @@
+import BlockBackdrop from "@/components/block-scene/block-backdrop";
 import ContactSectionClient from "@/components/contact/contact-section-client";
 import PageSection from "@/components/page/page-section";
 import { PageSectionVariant } from '@/types/page';
@@ -12,7 +13,7 @@ export default function Contact({ dictionary }: ContactProps) {
   const $t = dictionary;
 
   return (
-    <PageSection id={$t.contact.id} variant={PageSectionVariant.Primary} fitViewport={false} className="min-h-dvh lg:pb-0">
+    <PageSection id={$t.contact.id} variant={PageSectionVariant.Primary} backdrop={<BlockBackdrop />} fitViewport={false} className="min-h-dvh lg:pb-0">
       <SectionContainer className="flex flex-1 items-center justify-center py-20 lg:py-20">
         <ContactSectionClient />
       </SectionContainer>

@@ -1,0 +1,51 @@
+.hero-block-stage {
+  container-type: size;
+}
+
+.hero-block-sprite {
+  position: absolute;
+  left: clamp(var(--half-width), var(--x), calc(100% - var(--half-width)));
+  top: clamp(var(--half-height), var(--mobile-y), calc(100% - var(--half-height)));
+  transform: translate(-50%, -50%);
+  background-image: url("/hero-blocks.webp");
+  background-blend-mode: hard-light;
+  background-size: var(--atlas-size);
+  background-position: var(--atlas-position);
+  background-repeat: no-repeat;
+  mask: url("/hero-block-mask.webp") var(--atlas-position) / var(--atlas-size) no-repeat;
+}
+
+@media (min-width: 768px) {
+  .hero-block-sprite {
+    top: clamp(var(--half-height), var(--y), calc(100% - var(--half-height)));
+  }
+}
+
+.hero-block-stage > canvas,
+.hero-block-stage > .hero-block-still {
+  transition: opacity 300ms ease-in-out, filter 300ms ease-in-out;
+}
+
+.hero-block-stage > canvas {
+  opacity: 0;
+  filter: blur(1px);
+}
+
+.hero-block-stage[data-ready="true"] > canvas {
+  opacity: 1;
+  filter: none;
+}
+
+.hero-block-stage[data-ready="true"] > .hero-block-still {
+  opacity: 0;
+  filter: blur(1px);
+  transition-delay: 220ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-block-stage > canvas,
+  .hero-block-stage > .hero-block-still {
+    transition: none;
+    filter: none;
+  }
+}

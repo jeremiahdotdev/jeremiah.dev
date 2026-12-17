@@ -9,6 +9,8 @@ const githubAuthToken = [
 ].find((value) => value && !value.startsWith("http"));
 
 const octokit = new Octokit({
+    // The gateway owns the retry window. Never block page rendering until quota resets.
+    throttle: { onRateLimit: () => false, onSecondaryRateLimit: () => false },
     auth: githubAuthToken
 });
 
@@ -164,10 +166,8 @@ async function LoadGitHubRepositories() {
 
 async function LoadGitHubProjects() {
     const repositories = await GetGitHubRepositories();
-    if (!hasStateValue(repositories)) {
-        GITHUB_PROJECTS.value = [];
-        GITHUB_PROJECTS.dateUpdated = new Date();
-        return true;
+    if (!repositories.dateUpdated) {
+        throw new Error("GitHub repositories are unavailable.");
     }
 
     const portfolioConfig = config.github.portfolio;

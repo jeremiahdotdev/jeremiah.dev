@@ -1,0 +1,1 @@
+export const flatGridClassName = "bg-[#fdfcf8] dark:bg-[var(--grid-surface)] [--grid-line:hsl(var(--foreground)/0.10)] dark:[--grid-line:hsl(var(--foreground)/var(--grid-line-opacity))] bg-[image:linear-gradient(to_right,var(--grid-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--grid-line)_1px,transparent_1px)] bg-center bg-[length:24px_24px]";

@@ -4,6 +4,8 @@ import { useEffect, useEffectEvent, useState } from "react";
 import type { Project } from "@/types/project";
 import { useDictionary } from "@/components/content/content-provider";
 import { Carousel, CarouselContent, CarouselItem, CarouselNavigation, type CarouselApi } from "@/components/ui/carousel";
+import config from "@/config.json";
+import { Typography } from "@/components/ui/typography";
 import ProjectCard from "./project-card";
 import { formatTemplate } from "@/lib/format-template";
 
@@ -47,7 +49,17 @@ export default function ProjectDashboard({ projects }: { projects: Project[] }) 
     };
   }, [api]);
 
-  if (!projects.length) return null;
+  if (!projects.length) {
+    return (
+      <div className="m-auto space-y-3 px-5 text-center">
+        <Typography as="h2" variant="heading">{labels.heading}</Typography>
+        <p>Project details are currently unavailable.</p>
+        <a className="underline underline-offset-4" href={`https://github.com/${config.github.org}`}>
+          Browse projects on GitHub
+        </a>
+      </div>
+    );
+  }
 
   return (
     <Carousel

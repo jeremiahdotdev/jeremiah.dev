@@ -7,6 +7,8 @@
 
 ## Code Style
 
+- Style components with inline Tailwind utilities, including responsive, dark-mode, and state variants. Do not create component stylesheets or move component rules into global CSS. Keep app-wide Tailwind setup and theme tokens in the global stylesheets; Three.js scene styling is the component-level exception.
+
 - Prefer `condition && "class-name"` over `condition ? "class-name" : ""` when passing optional classes into `twMerge` or similar class helpers.
 
 ## Assistant Profile JSON Files

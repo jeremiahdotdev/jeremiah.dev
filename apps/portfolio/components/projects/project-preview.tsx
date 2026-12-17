@@ -107,19 +107,19 @@ const ProjectPreview: FC<ProjectPreviewProps> = ({ project, moving = false }) =>
 
   return (
     <div className="min-h-0 w-full aspect-[4/3] sm:aspect-video lg:flex-1 lg:aspect-auto dark:shadow-[0_0_16px_rgba(255,255,255,0.1)] relative flex flex-col overflow-clip rounded-xl bg-muted shadow-md shadow-black/10">
-      <div className="border-black/10 bg-[#ededee] text-[#171a1e] dark:border-white/10 dark:bg-[#24272b] dark:text-[#e7e9ec] relative flex h-10 shrink-0 items-center gap-3 border-b px-3 sm:h-12 sm:gap-5 sm:px-5">
+      <div className="border-border bg-dashboard-header text-dashboard-foreground dark:border-white/10 dark:bg-[#24272b] dark:text-[#e7e9ec] relative flex h-10 shrink-0 items-center gap-3 border-b px-3 sm:h-12 sm:gap-5 sm:px-5">
         <div aria-hidden="true" className="flex items-center gap-1.5 sm:gap-2">
           <span className="size-2.5 rounded-full bg-[#ff5f57] sm:size-3" />
           <span className="size-2.5 rounded-full bg-[#febc2e] sm:size-3" />
           <span className="size-2.5 rounded-full bg-[#28c840] sm:size-3" />
         </div>
-        <Lock aria-hidden="true" className="text-gray-500 dark:text-[#aeb6bf] hidden size-3.5 shrink-0 sm:block" />
+        <Lock aria-hidden="true" className="text-muted-foreground dark:text-[#aeb6bf] hidden size-3.5 shrink-0 sm:block" />
         <span className="min-w-0 flex-1 truncate text-xs tracking-tight sm:text-sm">{host}</span>
         {canPreviewDemo && (
           <span className="flex shrink-0 items-center gap-2">
             <span className="size-2 rounded-full bg-lime-400" />
             <Typography as="span" variant="label">
-              <span className="text-gray-500 dark:text-[#aeb6bf]">{labels.preview.live}</span>
+              <span className="text-muted-foreground dark:text-[#aeb6bf]">{labels.preview.live}</span>
             </Typography>
           </span>
         )}

@@ -29,7 +29,7 @@ export default async function RootLayout({ children }:  Readonly<{
   const settings = await getCachedSiteSettings();
 
   return (
-      <html lang="en" suppressHydrationWarning>
+      <html lang="en" className="lg:has-[[data-section-scroll]]:snap-y lg:has-[[data-section-scroll]]:snap-mandatory lg:has-[[data-section-scroll]]:scrollbar-hidden" suppressHydrationWarning>
         <head />
         <body className={`${inter.className} ${inter.variable}`}>
           <ThemeProvider
