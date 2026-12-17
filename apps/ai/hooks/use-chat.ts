@@ -11,7 +11,6 @@ import {
 } from "react";
 
 import {
-  INITIAL_RESPONSE,
   REQUEST_TIMEOUT_MS,
   THINKING_FRAMES,
   TURNSTILE_RETRY_MS,
@@ -111,9 +110,10 @@ export function useChat() {
   }, [errorMessage, pendingRequest]);
 
   useEffect(() => {
-    responseRef.current?.scrollIntoView({
-      behavior: "smooth",
-      block: "end",
+    const thread = responseRef.current;
+    thread?.scrollTo({
+      behavior: "instant",
+      top: thread.scrollHeight,
     });
   }, [errorMessage, messages, pendingRequest, thinkingLabel]);
 
@@ -595,7 +595,6 @@ export function useChat() {
     formRef,
     getVoiceControlLabel,
     handleVoiceControlClick,
-    initialResponse: INITIAL_RESPONSE,
     isPending,
     messages,
     pendingRequest,

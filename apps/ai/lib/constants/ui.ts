@@ -1,4 +1,3 @@
-export const INITIAL_RESPONSE = "Ask anything about me. I am an open book.";
 export const REQUEST_TIMEOUT_MS = 30_000;
 export const THINKING_FRAMES = [
   "Thinking.\u00A0\u00A0",

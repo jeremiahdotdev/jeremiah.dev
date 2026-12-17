@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { forwardRef, useEffect, useState } from "react";
+import { forwardRef, useEffect, useState, useSyncExternalStore } from "react";
 
 type ResponseMessageProps = {
   animate?: boolean;
@@ -10,6 +10,12 @@ type ResponseMessageProps = {
   tone?: "default" | "error";
 };
 
+function subscribeToMotionPreference(notify: () => void) {
+  const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  preference.addEventListener("change", notify);
+  return () => preference.removeEventListener("change", notify);
+}
+
 function AnimatedContent({
   animate = false,
   text,
@@ -19,13 +25,15 @@ function AnimatedContent({
 }) {
   const [visibleText, setVisibleText] = useState("");
 
-  useEffect(() => {
-    const mediaQuery =
-      typeof window !== "undefined"
-        ? window.matchMedia("(prefers-reduced-motion: reduce)")
-        : null;
+  const reducedMotion = useSyncExternalStore(
+    subscribeToMotionPreference,
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => true,
+  );
+  const reveal = animate && !reducedMotion;
 
-    if (!animate || mediaQuery?.matches) {
+  useEffect(() => {
+    if (!reveal) {
       return;
     }
 
@@ -42,11 +50,11 @@ function AnimatedContent({
     return () => {
       window.clearInterval(intervalId);
     };
-  }, [animate, text]);
+  }, [reveal, text]);
 
   return (
     <p className="relative m-0 whitespace-pre-wrap">
-      {animate ? visibleText : text}
+      {reveal ? visibleText : text}
     </p>
   );
 }
@@ -63,32 +71,33 @@ export const ResponseMessage = forwardRef<HTMLElement, ResponseMessageProps>(
     },
     ref,
   ) {
+    const outgoing = kind === "user";
     return (
       <section
         aria-label={label}
-        className={`relative z-1 inline-grid max-w-2xl gap-3 motion-safe:animate-[bubble-rise_220ms_ease-out] ${
-          kind === "user" ? "ml-auto justify-items-end" : "justify-items-start"
+        className={`relative flex w-fit max-w-[86%] flex-col gap-1 motion-safe:animate-[bubble-rise_220ms_ease-out] sm:max-w-[78%] ${
+          outgoing ? "ml-auto items-end" : "mr-auto items-start"
         }`}
         ref={ref}
       >
         <div
-          className={`flex w-full items-center gap-4 pl-1 ${
-            kind === "user" ? "justify-end" : "justify-between"
-          }`}
+          className={`relative max-w-full px-4 py-2.5 leading-6 text-app-foreground [overflow-wrap:anywhere] sm:px-5 ${
+            outgoing ? "[--fill:var(--bubble-user-background)]" : "[--fill:var(--bubble-background)]"
+          } ${tone === "error" ? "[--edge:var(--line-strong)]" : "[--edge:var(--line)]"}`}
         >
-          <div className="font-mono text-xs tracking-widest font-bold text-app-label [text-shadow:var(--label-text-shadow)]">
-            {label}
+          <div aria-hidden="true" className={`pointer-events-none absolute inset-0 ${outgoing ? "-scale-x-100" : ""}`}>
+            <div className="absolute inset-0 rounded-[22px] rounded-bl-none border border-[var(--edge)] bg-[var(--fill)] [clip-path:polygon(0_0,100%_0,100%_100%,16px_100%,16px_calc(100%-16px),0_calc(100%-16px))]" />
+            {/* Replace the lower corner, rather than attaching a triangle over its border. */}
+            <svg className="absolute -left-2 bottom-0 h-4 w-6" viewBox="0 0 24 16">
+              <path fill="var(--fill)" d="M8 0H24V16H22Q15 16 11.5 12.8Q7 15.4 1.5 14.2Q8 10 8 0Z" />
+              <path fill="none" stroke="var(--edge)" strokeLinejoin="round" d="M8.5 0Q8.5 10 1.5 14.2Q7 15.4 11.5 12.3Q15 15.5 22 15.5H24" />
+            </svg>
           </div>
-          {control && <div className="flex justify-end">{control}</div>}
-        </div>
-        <div
-          className={`relative overflow-hidden rounded-2xl border px-5 py-4 leading-7 text-app-foreground backdrop-blur before:pointer-events-none before:absolute before:inset-0 before:[background:var(--bubble-glow)] ${
-            kind === "user"
-              ? "border-app-line-strong bg-app-bubble-user"
-              : "border-app-line bg-app-bubble"
-          } ${tone === "error" && "border-app-line-strong"}`}
-        >
           <AnimatedContent animate={animate} text={String(children)} />
+        </div>
+        <div className="flex items-center gap-2 px-1 text-xs text-app-label">
+          <span>{label}</span>
+          {control}
         </div>
       </section>
     );

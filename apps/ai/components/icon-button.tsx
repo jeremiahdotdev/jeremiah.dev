@@ -88,11 +88,9 @@ export function IconButton({
   return (
     <button
       {...props}
-      className={`app-shimmer-surface relative z-1 grid cursor-pointer place-items-center self-center rounded-full border border-transparent font-mono text-lg font-medium leading-none text-app-foreground focus-visible:outline-none disabled:cursor-wait disabled:opacity-70 active:translate-y-px ${
-        size === "compact"
-          ? "h-8 w-8 min-w-8"
-          : "h-12 w-12 min-w-12"
-      } ${active && "text-app-foreground-strong"} ${className ?? ""}`}
+      className={`relative grid shrink-0 cursor-pointer place-items-center rounded-full border border-app-line-strong shadow-[inset_0_1px_1px_#ffffff18,0_1px_3px_#00000012] transition-colors hover:border-app-muted focus-visible:outline focus-visible:outline-app-muted disabled:cursor-default disabled:opacity-50 active:translate-y-px ${
+        size === "compact" ? "size-8" : "size-10 sm:size-12"
+      } ${type === "submit" ? "bg-app-send/25 text-app-foreground hover:bg-app-send/35" : "bg-app-glass text-app-muted hover:bg-app-line hover:text-app-foreground"} ${className ?? ""}`}
       style={
         active
           ? {

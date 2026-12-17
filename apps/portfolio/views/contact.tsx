@@ -6,14 +6,15 @@ import SectionContainer from "@/components/shared/section-container";
 import type { Dictionary } from "@/types/dictionary";
 
 interface ContactProps {
+  simplified?: boolean
   dictionary: Dictionary
 }
 
-export default function Contact({ dictionary }: ContactProps) {
+export default function Contact({ dictionary, simplified = false }: ContactProps) {
   const $t = dictionary;
 
   return (
-    <PageSection id={$t.contact.id} variant={PageSectionVariant.Primary} backdrop={<BlockBackdrop />} fitViewport={false} className="min-h-dvh lg:pb-0">
+    <PageSection id={$t.contact.id} variant={PageSectionVariant.Primary} backdrop={!simplified && <BlockBackdrop />} fitViewport={false} className="min-h-dvh lg:pb-0">
       <SectionContainer className="flex flex-1 items-center justify-center py-20 lg:py-20">
         <ContactSectionClient />
       </SectionContainer>

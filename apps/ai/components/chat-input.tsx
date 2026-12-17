@@ -36,11 +36,11 @@ function TextField({
     <div className="flex min-w-0 flex-1 items-center">
       <input
         autoComplete="off"
-        className="relative z-1 h-10 w-full min-w-0 appearance-none border-0 bg-transparent px-4 text-base leading-10 text-app-foreground outline-0 placeholder:text-app-placeholder focus-visible:outline-none"
+        className="relative z-1 h-10 w-full min-w-0 appearance-none border-0 bg-transparent px-1 sm:px-3 text-base leading-10 text-app-foreground outline-0 placeholder:text-app-placeholder focus-visible:outline-none"
         id="main-input"
         name="q"
         onChange={onChange}
-        placeholder="Ask jeremiah.dev..."
+        placeholder="Ask me anything. I’m an open book."
         spellCheck={false}
         type="search"
         value={value}
@@ -218,7 +218,7 @@ export function Input({
 
   return (
     <form
-      className="app-shimmer-surface relative z-1 mb-24 flex w-full min-w-0 self-stretch rounded-full border border-transparent p-2 max-sm:mb-6 max-sm:gap-1 max-sm:rounded-3xl"
+      className="relative flex h-[60px] w-full shrink-0 items-center rounded-full border border-app-line bg-app-glass/70 px-2.5 shadow-[inset_0_1px_1px_#ffffff30,inset_1px_0_2px_#ffffff12,inset_0_-1px_2px_#00000022,0_4px_16px_#00000014] backdrop-blur-xl backdrop-saturate-125 transition-colors hover:border-app-muted focus-within:border-app-muted sm:h-[68px] sm:px-3"
       onSubmit={handleSubmit}
       ref={formRef}
     >

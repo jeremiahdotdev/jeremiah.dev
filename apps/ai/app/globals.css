@@ -2,66 +2,52 @@
 
 :root {
   color-scheme: dark;
-  --background: #020202;
-  --foreground: rgb(255 255 255 / 90%);
-  --foreground-strong: rgb(255 255 255 / 96%);
-  --muted-foreground: rgb(255 255 255 / 50%);
-  --subtle-foreground: rgb(255 255 255 / 40%);
-  --footer-foreground: rgb(255 255 255 / 72%);
-  --label-foreground: rgb(255 255 255 / 72%);
-  --placeholder-foreground: rgb(255 255 255 / 40%);
-  --line: rgb(255 255 255 / 10%);
-  --line-strong: rgb(255 255 255 / 20%);
-  --overlay-radial: radial-gradient(circle at center, transparent 0%, rgb(0 0 0 / 25%) 60%, rgb(0 0 0 / 75%) 100%);
-  --overlay-linear: linear-gradient(180deg, rgb(0 0 0 / 25%), rgb(0 0 0 / 10%) 35%, rgb(0 0 0 / 30%));
-  --page-shell-glow: radial-gradient(circle at center, rgb(255 255 255 / 5%), transparent 40%);
-  --bubble-background: rgb(10 10 12 / 75%);
-  --bubble-user-background: rgb(16 16 20 / 85%);
-  --bubble-glow: radial-gradient(circle at top left, rgb(255 255 255 / 10%), transparent 35%);
-  --label-text-shadow: 0 1px 2px rgba(233, 233, 233, 0.55);
-  --button-active-background: rgb(255 255 255 / 0.14);
-  --button-active-border: rgb(255 255 255 / 0.18);
-  --surface-fill: rgb(2 2 2 / 0.9);
-  --surface-fill-hover: rgb(10 10 12 / 0.96);
-  --shimmer-0: rgb(255 255 255 / 10%);
-  --shimmer-1: rgb(255 255 255 / 50%);
-  --shimmer-2: rgb(100 110 140 / 20%);
-  --shimmer-3: rgb(10 12 20 / 90%);
-  --shimmer-4: rgb(255 255 255 / 10%);
-  --shimmer-5: rgb(255 255 255 / 40%);
-  --shimmer-6: rgb(255 255 255 / 10%);
+  --background: #0b0908;
+  --grain-opacity: 0.055;
+  --grain-blend: normal;
+  --fog-opacity: 0.38;
+  --vignette-edge: rgb(0 0 0 / 64%);
+  --foreground: #d6d1cc;
+  --foreground-strong: #e5e0da;
+  --muted-foreground: #aaa5a0;
+  --subtle-foreground: #a49d97;
+  --footer-foreground: #807a75;
+  --label-foreground: #99918a;
+  --placeholder-foreground: #aca6a0;
+  --line: #ffffff14;
+  --line-strong: #ffffff39;
+  --glass: #0807068c;
+  --send: #aaa6a2;
+  --mark: #15110f;
+  --mark-cut: #050404;
+  --bubble-background: #221f1d;
+  --bubble-user-background: #393530;
+  --button-active-background: #88888824;
+  --button-active-border: #88888836;
 }
 
 .light {
   color-scheme: light;
-  --background: #f6f7fb;
-  --foreground: rgb(14 18 27 / 92%);
-  --foreground-strong: rgb(10 14 22 / 98%);
-  --muted-foreground: rgb(14 18 27 / 58%);
-  --subtle-foreground: rgb(14 18 27 / 46%);
-  --footer-foreground: rgb(255 255 255 / 78%);
-  --label-foreground: rgb(255 255 255 / 78%);
-  --placeholder-foreground: rgb(14 18 27 / 46%);
-  --line: rgb(14 18 27 / 10%);
-  --line-strong: rgb(14 18 27 / 16%);
-  --overlay-radial: radial-gradient(circle at center, transparent 0%, rgb(255 255 255 / 5%) 55%, rgb(234 238 248 / 66%) 100%);
-  --overlay-linear: linear-gradient(180deg, rgb(255 255 255 / 18%), rgb(255 255 255 / 10%) 35%, rgb(208 216 232 / 18%));
-  --page-shell-glow: radial-gradient(circle at center, rgb(255 255 255 / 75%), transparent 38%);
-  --bubble-background: rgb(255 255 255 / 70%);
-  --bubble-user-background: rgb(246 248 252 / 88%);
-  --bubble-glow: radial-gradient(circle at top left, rgb(255 255 255 / 55%), transparent 38%);
-  --label-text-shadow: 0 1px 2px rgb(0 0 0 / 0.55);
-  --button-active-background: rgb(14 18 27 / 0.08);
-  --button-active-border: rgb(14 18 27 / 0.14);
-  --surface-fill: rgb(255 255 255 / 0.92);
-  --surface-fill-hover: rgb(255 255 255 / 0.98);
-  --shimmer-0: rgb(14 18 27 / 8%);
-  --shimmer-1: rgb(14 18 27 / 28%);
-  --shimmer-2: rgb(255 255 255 / 82%);
-  --shimmer-3: rgb(14 18 27 / 16%);
-  --shimmer-4: rgb(14 18 27 / 8%);
-  --shimmer-5: rgb(14 18 27 / 22%);
-  --shimmer-6: rgb(14 18 27 / 8%);
+  --background: #eeeae4;
+  --grain-opacity: 0.18;
+  --grain-blend: screen;
+  --fog-opacity: 0.12;
+  --vignette-edge: rgb(55 44 35 / 16%);
+  --foreground: #38332f;
+  --foreground-strong: #272320;
+  --muted-foreground: #655f59;
+  --subtle-foreground: #645e58;
+  --footer-foreground: #736c64;
+  --label-foreground: #706962;
+  --placeholder-foreground: #67615b;
+  --line: #28201815;
+  --line-strong: #28201838;
+  --glass: #ffffff70;
+  --send: #625d57;
+  --mark: #d9d2ca;
+  --mark-cut: #bdb5ad;
+  --bubble-background: #faf8f5;
+  --bubble-user-background: #dcd5cd;
 }
 
 @theme inline {
@@ -77,81 +63,13 @@
   --color-app-muted: var(--muted-foreground);
   --color-app-placeholder: var(--placeholder-foreground);
   --color-app-subtle: var(--subtle-foreground);
-  --font-display: var(--font-display);
-  --font-mono: var(--font-mono);
+  --color-app-glass: var(--glass);
+  --color-app-send: var(--send);
 }
 
-@property --search-shimmer-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 210deg;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html,
 body {
-  width: 100%;
-  min-height: 100%;
-  margin: 0;
   background: var(--background);
   color: var(--foreground);
-}
-
-body {
-  font-family: var(--font-display), sans-serif;
-}
-
-button,
-input {
-  font: inherit;
-}
-
-.app-shimmer-surface {
-  --search-shimmer-angle: 210deg;
-  background:
-    linear-gradient(var(--surface-fill), var(--surface-fill)) padding-box,
-    conic-gradient(
-      from var(--search-shimmer-angle),
-      var(--shimmer-0) 0deg,
-      var(--shimmer-1) 60deg,
-      var(--shimmer-2) 120deg,
-      var(--shimmer-3) 180deg,
-      var(--shimmer-4) 240deg,
-      var(--shimmer-5) 300deg,
-      var(--shimmer-6) 360deg
-    ) border-box;
-  animation: search-shimmer 7s linear infinite;
-}
-
-.app-shimmer-surface:hover,
-.app-shimmer-surface:focus-visible {
-  background:
-    linear-gradient(var(--surface-fill-hover), var(--surface-fill-hover)) padding-box,
-    conic-gradient(
-      from var(--search-shimmer-angle),
-      var(--shimmer-0) 0deg,
-      var(--shimmer-1) 60deg,
-      var(--shimmer-2) 120deg,
-      var(--shimmer-3) 180deg,
-      var(--shimmer-4) 240deg,
-      var(--shimmer-5) 300deg,
-      var(--shimmer-6) 360deg
-    ) border-box;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .app-shimmer-surface {
-    animation: none;
-  }
-}
-
-@keyframes search-shimmer {
-  to {
-    --search-shimmer-angle: 570deg;
-  }
 }
 
 @keyframes bubble-rise {

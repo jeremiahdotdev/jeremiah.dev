@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Menu from "@/components/controls/menu";
+import PortfolioExperience from "@/components/page/portfolio-experience";
+import Contact from "@/views/contact";
 import SplashBackdrop from "@/components/theme/splash-backdrop";
 import { ThemeProvider } from "@/components/theme/theme-provider"
 import { ContentProvider } from "@/components/content/content-provider";
@@ -40,8 +42,10 @@ export default async function RootLayout({ children }:  Readonly<{
             <SplashBackdrop />
             <div className="relative z-10">
               <ContentProvider dictionary={settings.dictionary}>
-                <Menu />
-                {children}
+                <PortfolioExperience contact={<Contact dictionary={settings.dictionary} simplified />}>
+                  <Menu />
+                  {children}
+                </PortfolioExperience>
               </ContentProvider>
             </div>
           </ThemeProvider>
