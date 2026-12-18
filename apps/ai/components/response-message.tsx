@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { forwardRef, useEffect, useState, useSyncExternalStore } from "react";
+import { forwardRef, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 
 type ResponseMessageProps = {
   animate?: boolean;
@@ -59,6 +59,41 @@ function AnimatedContent({
   );
 }
 
+function BubbleOutline({ outgoing }: { outgoing: boolean }) {
+  const outline = useRef<SVGPathElement>(null);
+
+  useLayoutEffect(() => {
+    const path = outline.current;
+    const svg = path?.ownerSVGElement;
+    if (!path || !svg) return;
+
+    // Draw the tail and body as a single perimeter, even at fractional widths.
+    function draw(width: number, height: number) {
+      const r = Math.min(22, (width - 1) / 2, (height - 1) / 2);
+      const right = width - 0.5;
+      const bottom = height - 0.5;
+      path!.setAttribute("d", [
+        `M 0.5 ${r + 0.5} Q 0.5 0.5 ${r + 0.5} 0.5`,
+        `H ${right - r} Q ${right} 0.5 ${right} ${r + 0.5}`,
+        `V ${bottom - r} Q ${right} ${bottom} ${right - r} ${bottom}`,
+        `H 14 q -7 0 -10.5 -3.2 q -4.5 3 -10 1.9 q 7 -4.2 7 -14.2 Z`,
+      ].join(" "));
+    }
+
+    const bounds = svg.getBoundingClientRect();
+    draw(bounds.width, bounds.height);
+    const observer = new ResizeObserver(([entry]) => draw(entry.contentRect.width, entry.contentRect.height));
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <svg aria-hidden="true" className={`pointer-events-none absolute inset-0 h-full w-full overflow-visible ${outgoing ? "-scale-x-100" : ""}`}>
+      <path ref={outline} fill="var(--fill)" stroke="var(--edge)" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export const ResponseMessage = forwardRef<HTMLElement, ResponseMessageProps>(
   function ResponseMessage(
     {
@@ -85,14 +120,7 @@ export const ResponseMessage = forwardRef<HTMLElement, ResponseMessageProps>(
             outgoing ? "[--fill:var(--bubble-user-background)]" : "[--fill:var(--bubble-background)]"
           } ${tone === "error" ? "[--edge:var(--line-strong)]" : "[--edge:var(--line)]"}`}
         >
-          <div aria-hidden="true" className={`pointer-events-none absolute inset-0 ${outgoing ? "-scale-x-100" : ""}`}>
-            <div className="absolute inset-0 rounded-[22px] rounded-bl-none border border-[var(--edge)] bg-[var(--fill)] [clip-path:polygon(0_0,100%_0,100%_100%,16px_100%,16px_calc(100%-16px),0_calc(100%-16px))]" />
-            {/* Replace the lower corner, rather than attaching a triangle over its border. */}
-            <svg className="absolute -left-2 bottom-0 h-4 w-6" viewBox="0 0 24 16">
-              <path fill="var(--fill)" d="M8 0H24V16H22Q15 16 11.5 12.8Q7 15.4 1.5 14.2Q8 10 8 0Z" />
-              <path fill="none" stroke="var(--edge)" strokeLinejoin="round" d="M8.5 0Q8.5 10 1.5 14.2Q7 15.4 11.5 12.3Q15 15.5 22 15.5H24" />
-            </svg>
-          </div>
+          <BubbleOutline outgoing={outgoing} />
           <AnimatedContent animate={animate} text={String(children)} />
         </div>
         <div className="flex items-center gap-2 px-1 text-xs text-app-label">
